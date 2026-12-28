@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActiNova · GUARDIAN</title>
+<meta name="claude:search" content="Promotional homepage for two security products: ActiNova, which detects BPFdoor-style stealth backdoors on Linux servers with eBPF kernel sensors, and GUARDIAN, a local PC security event monitor for Windows and Linux. Dark cyber-styled landing page with an isometric kernel-layer illustration, measured figures with test conditions, a product comparison table, documentation links and an email contact section.">
+<meta name="description" content="ActiNova는 Linux 서버의 스텔스 백도어(BPFdoor 계열)를 커널에서 행위로 찾고, GUARDIAN은 PC의 보안 이벤트를 모아 규칙으로 탐지해 로컬에 기록합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ActiNova · GUARDIAN">
+<meta property="og:description" content="Linux 서버의 스텔스 백도어 탐지(ActiNova)와 PC 보안 이벤트 모니터링(GUARDIAN)">
+<meta name="theme-color" content="#070a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23070a0f'/%3E%3Cpath d='M13 3.5 21.5 8.2v9.6L13 22.5 4.5 17.8V8.2Z' fill='none' stroke='%232de2e6' stroke-width='1.8'/%3E%3Ccircle cx='13' cy='13' r='3.2' fill='%232de2e6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070a0f;--bg2:#0b1017;--panel:#0f1620;--line:#1c2733;--ink:#e8eef4;--mut:#97a4b1;--acc:#2de2e6;--alarm:#ff4d6a;--deep:#041114}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;line-height:1.12;font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(34px,4.4vw,52px);line-height:1.08}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:18px;line-height:1.35;font-weight:600}
+p{margin:0}
+ul,ol{list-style:none;margin:0;padding:0}
+.band{padding-block:clamp(64px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.mut{color:var(--mut)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:66ch}
+.tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:15px;color:var(--mut)}
+.tag b{font-size:20px;color:var(--acc);font-weight:700;letter-spacing:-.01em}
+.head{display:grid;gap:18px;max-width:820px;margin-bottom:clamp(40px,5vw,64px)}
+.note{font-size:14px;color:var(--mut)}
+
+/* 상단 바 */
+.top{position:sticky;top:0;z-index:10;background:rgba(7,10,15,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap}
+.top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;padding:10px 12px;min-height:44px;display:flex;align-items:center;color:var(--mut);font-size:15px;border-radius:8px}
+.top nav a:hover{color:var(--ink);background:var(--panel)}
+@media(max-width:640px){.brand span{display:none}.top .wrap{gap:12px}}
+
+/* 첫 화면 */
+.hero{background:radial-gradient(55% 65% at 70% 48%,rgba(45,226,230,.09),transparent 70%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/48px 48px,var(--bg);padding-top:clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;gap:clamp(32px,4vw,56px);align-items:center}
+@media(min-width:960px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.hero-text{display:grid;gap:24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:16px;border:1px solid var(--line);background:var(--panel);transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--acc)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--deep)}
+.btn.main:hover{background:#7ff0f2}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.facts b{color:var(--ink);font-weight:600}
+.art{width:100%;height:auto}
+.art text{font-family:"IBM Plex Sans KR",system-ui,sans-serif}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+.blink{animation:blink 3.2s ease-in-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.pulse,.blink{animation:none}html{scroll-behavior:auto}}
+
+/* ActiNova */
+.why{display:grid;gap:20px;margin-bottom:clamp(48px,6vw,80px)}
+@media(min-width:860px){.why{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
+.why p{color:var(--mut)}
+.why strong{color:var(--ink);font-weight:600}
+.sub{font-size:22px;font-weight:600;margin-bottom:24px}
+.flow{display:grid;gap:28px 24px;margin-bottom:clamp(48px,6vw,80px)}
+@media(min-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.flow li{position:relative;border-top:1px solid var(--line);padding-top:22px;display:grid;gap:8px;align-content:start}
+.flow li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
+.flow p,.cards p{color:var(--mut);font-size:15px}
+.vmi{display:grid;gap:6px;padding:20px 24px;border:1px dashed #2a3a48;border-radius:14px;margin:-40px 0 clamp(48px,6vw,80px)}
+.cards{display:grid;gap:16px;margin-bottom:clamp(48px,6vw,80px)}
+@media(min-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cards li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:10px;align-content:start}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.figs li{background:var(--bg);padding:26px 24px;display:grid;gap:6px;align-content:start}
+.figs b{font-size:clamp(30px,3vw,40px);line-height:1.1;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.figs b i{font-style:normal;font-size:.5em;font-weight:500;color:var(--ink);margin:0 3px;letter-spacing:0}
+.figs span{font-weight:600}
+.figs small{font-size:14px;color:var(--mut);line-height:1.5}
+.caveat{margin-top:20px;display:grid;gap:8px;font-size:15px;color:var(--mut);max-width:900px}
+.caveat strong{color:var(--ink)}
+.split{display:grid;gap:40px;margin-top:clamp(48px,6vw,80px)}
+@media(min-width:860px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.bul li{position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--line);color:var(--mut);font-size:15px}
+.bul li::before{content:"";position:absolute;left:2px;top:22px;width:8px;height:2px;background:var(--mut)}
+.offer{display:grid;gap:14px;align-content:start}
+.offer p{color:var(--mut)}
+
+/* GUARDIAN */
+.g-top{display:grid;gap:40px;align-items:center;margin-bottom:clamp(48px,6vw,80px)}
+@media(min-width:960px){.g-top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}}
+.shot{border:1px solid #263342;border-radius:12px;overflow:hidden;background:#121826;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.shot .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #263342}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#2a3644}
+.shot .bar code{margin-left:10px;font:500 13px "IBM Plex Mono",ui-monospace,monospace;color:var(--mut)}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mut);margin-top:12px}
+.trio{display:grid;gap:16px;margin-bottom:clamp(48px,6vw,80px)}
+@media(min-width:860px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.trio li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:12px;align-content:start}
+.trio p{color:var(--mut);font-size:15px}
+.rules li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rules li span:last-child{grid-column:2;color:var(--mut);font-size:15px}
+.sev{grid-row:span 2;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.hi{color:#ff8a9c;background:rgba(255,77,106,.14)}
+.md{color:#f2c46d;background:rgba(242,196,109,.12)}
+.lo{color:#b4c0cc;background:rgba(180,192,204,.12)}
+.stages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0 20px}
+.stages li{font-size:13px;line-height:1.35;color:var(--mut)}
+.stages li::before{content:"";display:block;height:6px;border-radius:3px;background:var(--acc);margin-bottom:10px}
+.stages li.todo::before{background:transparent;border:1px dashed var(--mut);height:6px}
+.stages li.todo{color:var(--ink)}
+
+/* 비교 */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:18px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:20px;color:var(--acc);font-weight:700}
+thead th:first-child{color:var(--mut);font-size:14px;font-weight:500}
+tbody td:first-child{color:var(--mut);width:18%;white-space:nowrap}
+.indep{margin-top:24px;font-size:15px;color:var(--mut)}
+
+/* 원칙 */
+.trio.pr li{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0 0}
+
+/* 문서 */
+.cta{background:var(--acc);color:var(--deep)}
+.cta h2{max-width:760px}
+.cta p{color:#0c3a3d;margin-top:14px;max-width:60ch;font-size:17px}
+.docs{display:grid;gap:16px;margin-top:40px}
+@media(min-width:760px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.docs a{display:grid;gap:8px;background:var(--deep);color:var(--ink);border-radius:16px;padding:28px;transition:transform .2s}
+.docs a:hover{transform:translateY(-3px)}
+.docs a:focus-visible{outline-color:var(--deep)}
+.docs b{font-size:22px;display:flex;justify-content:space-between;gap:12px}
+.docs b::after{content:"→";color:var(--acc)}
+.docs span{color:var(--mut);font-size:15px}
+@media(prefers-reduced-motion:reduce){.docs a{transition:none}}
+
+/* 문의 */
+.contact .wrap{display:grid;gap:32px;align-items:center}
+@media(min-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.contact .head{margin:0}
+.mail{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,3vw,36px);display:grid;gap:18px}
+.mail .lbl{font-size:14px;color:var(--mut)}
+.mail .addr{font:500 clamp(20px,2.4vw,28px)/1.25 "IBM Plex Mono",ui-monospace,monospace;color:var(--acc);overflow-wrap:anywhere;user-select:all}
+button.btn{font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+#copy-s{font-size:14px;color:var(--mut);min-height:1.5em}
+
+footer{padding:40px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:var(--ink)}
+
+@media(max-width:600px){
+  table{font-size:14px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:6.5em;width:auto;white-space:normal}
+  .stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--acc);font-weight:600}
+  .stack td:first-child{padding-inline-start:0;color:var(--ink);font-weight:600}
+  .stack td:first-child::before{display:none}
+  .stages li{font-size:13px}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="맨 위로">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 23 7.5v11L13 24 3 18.5v-11Z" fill="none" stroke="#2de2e6" stroke-width="1.6"/><circle cx="13" cy="13" r="3.2" fill="#2de2e6"/></svg>
+      <span>ActiNova · GUARDIAN</span>
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a href="#actinova">ActiNova</a>
+      <a href="#guardian">GUARDIAN</a>
+      <a href="#compare">비교</a>
+      <a href="#principles">원칙</a>
+      <a href="#docs">문서</a>
+      <a href="#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>서버 커널의 스텔스 백도어부터 PC의 보안 이벤트까지</h1>
+      <p class="lead">ActiNova는 포트를 열지 않고 숨어 있는 Linux 백도어(BPFdoor 계열)를 커널에서 행위로 찾아냅니다. GUARDIAN은 Windows·Linux PC의 로그인 실패와 시스템 이벤트를 모아 규칙으로 탐지하고, 그 PC에만 기록합니다.</p>
+      <div class="btns">
+        <a class="btn main" href="#actinova">ActiNova 살펴보기</a>
+        <a class="btn" href="#guardian">GUARDIAN 살펴보기</a>
+      </div>
+      <div class="facts">
+        <span><b>무인 자동 차단 없음</b> · 대응은 사람이 결정</span>
+        <span><b>측정 조건 공개</b> · 기준일 2026-12-21</span>
+      </div>
+    </div>
+
+    <svg class="art" viewBox="0 0 680 540" role="img" aria-labelledby="art-t">
+      <title id="art-t">ActiNova가 Linux 서버의 사용자 공간, 커널, 하이퍼바이저 계층에서 숨은 백도어를 찾아내는 모습과 GUARDIAN이 PC를 모니터링하는 모습</title>
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2de2e6" stop-opacity=".22"/><stop offset="1" stop-color="#2de2e6" stop-opacity="0"/></radialGradient>
+        <linearGradient id="topF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2836"/><stop offset="1" stop-color="#0e1721"/></linearGradient>
+        <linearGradient id="topK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123038"/><stop offset="1" stop-color="#0b1a22"/></linearGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5f8"/><stop offset="1" stop-color="#e3e8ee"/></linearGradient>
+      </defs>
+
+      <circle cx="300" cy="250" r="240" fill="url(#glow)"/>
+      <ellipse cx="300" cy="458" rx="150" ry="20" fill="#000" opacity=".5"/>
+      <ellipse cx="578" cy="470" rx="70" ry="8" fill="#000" opacity=".5"/>
+
+      <!-- 하이퍼바이저 -->
+      <polygon points="150,350 300,425 300,439 150,364" fill="#0d151d"/>
+      <polygon points="300,425 450,350 450,364 300,439" fill="#080e14"/>
+      <polygon points="300,275 450,350 300,425 150,350" fill="url(#topF)" stroke="#3a4c5e" stroke-opacity=".7"/>
+      <polygon points="300,301 398,350 300,399 202,350" fill="none" stroke="#2de2e6" stroke-opacity=".45" stroke-dasharray="5 5"/>
+      <line x1="150" y1="350" x2="300" y2="275" stroke="#9fb3c6" stroke-opacity=".35"/>
+
+      <!-- 커널 -->
+      <polygon points="150,235 300,310 300,324 150,249" fill="#0b1a20"/>
+      <polygon points="300,310 450,235 450,249 300,324" fill="#071217"/>
+      <polygon points="300,160 450,235 300,310 150,235" fill="url(#topK)" stroke="#2de2e6" stroke-opacity=".6"/>
+      <line x1="150" y1="235" x2="300" y2="160" stroke="#2de2e6" stroke-opacity=".9"/>
+      <ellipse cx="300" cy="255" rx="64" ry="32" fill="none" stroke="#2de2e6" stroke-opacity=".5" stroke-dasharray="3 5"/>
+      <g fill="#2de2e6" stroke="#071217" stroke-width="2">
+        <circle class="blink" cx="364" cy="255" r="5"/>
+        <circle class="blink" cx="332" cy="283" r="5" style="animation-delay:.5s"/>
+        <circle class="blink" cx="268" cy="283" r="5" style="animation-delay:1s"/>
+        <circle class="blink" cx="236" cy="255" r="5" style="animation-delay:1.5s"/>
+        <circle class="blink" cx="268" cy="227" r="5" style="animation-delay:2s"/>
+        <circle class="blink" cx="332" cy="227" r="5" style="animation-delay:2.5s"/>
+      </g>
+      <ellipse cx="300" cy="255" rx="24" ry="12" fill="none" stroke="#ff4d6a" stroke-opacity=".8"/>
+      <circle class="pulse" cx="300" cy="255" r="8" fill="none" stroke="#ff4d6a" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <circle cx="300" cy="255" r="6.5" fill="#ff4d6a"/>
+
+      <!-- 사용자 공간 -->
+      <polygon points="150,120 300,195 300,209 150,134" fill="#0d151d"/>
+      <polygon points="300,195 450,120 450,134 300,209" fill="#080e14"/>
+      <polygon points="300,45 450,120 300,195 150,120" fill="url(#topF)" stroke="#3a4c5e" stroke-opacity=".7"/>
+      <line x1="150" y1="120" x2="300" y2="45" stroke="#9fb3c6" stroke-opacity=".35"/>
+      <g fill="#24384a" stroke="#4a6378" stroke-opacity=".8">
+        <polygon points="250,104 268,113 250,122 232,113"/>
+        <polygon points="300,84 318,93 300,102 282,93"/>
+        <polygon points="350,108 368,117 350,126 332,117"/>
+        <polygon points="290,132 308,141 290,150 272,141"/>
+        <polygon points="300,108 318,117 300,126 282,117" fill="#123038" stroke="#2de2e6"/>
+      </g>
+
+      <!-- 계층 이름 -->
+      <g font-size="15" font-weight="600" text-anchor="end" fill="#e8eef4">
+        <text x="128" y="116">사용자 공간</text>
+        <text x="128" y="231" fill="#2de2e6">커널</text>
+        <text x="128" y="346">하이퍼바이저</text>
+      </g>
+      <g font-size="13" text-anchor="end" fill="#97a4b1">
+        <text x="128" y="136">Go 에이전트</text>
+        <text x="128" y="251">eBPF 센서 6종</text>
+        <text x="128" y="366">VMI 교차 검증</text>
+      </g>
+      <g stroke="#3a4c5e"><line x1="135" y1="120" x2="150" y2="120"/><line x1="135" y1="350" x2="150" y2="350"/></g>
+      <line x1="135" y1="235" x2="150" y2="235" stroke="#2de2e6"/>
+
+      <!-- 탐지 알림 -->
+      <polyline points="306,251 420,200 480,200" fill="none" stroke="#ff4d6a" stroke-opacity=".75"/>
+      <rect x="480" y="150" width="190" height="106" rx="10" fill="#0f1620" stroke="#ff4d6a" stroke-opacity=".55"/>
+      <text x="496" y="176" font-size="13" font-weight="600" fill="#ff8a9c">탐지 · 높음</text>
+      <text x="496" y="200" font-size="15" font-weight="600" fill="#e8eef4">BPFdoor 지문 일치</text>
+      <text x="496" y="222" font-size="13" fill="#97a4b1">raw 소켓 + BPF 필터</text>
+      <text x="496" y="241" font-size="13" fill="#97a4b1">리슨 포트 없음 · 이름 위장</text>
+
+      <text x="300" y="490" font-size="15" font-weight="600" text-anchor="middle" fill="#2de2e6">ActiNova</text>
+      <text x="300" y="510" font-size="13" text-anchor="middle" fill="#97a4b1">Linux 서버</text>
+
+      <!-- GUARDIAN PC -->
+      <rect x="486" y="318" width="184" height="124" rx="9" fill="#1a2330" stroke="#2c3a4a"/>
+      <rect x="494" y="326" width="168" height="106" rx="3" fill="url(#scr)"/>
+      <rect x="494" y="326" width="168" height="14" rx="2" fill="#121826"/>
+      <circle cx="503" cy="333" r="2.5" fill="#fff" opacity=".8"/>
+      <g fill="#fff" stroke="#d3dae2">
+        <rect x="500" y="348" width="36" height="22" rx="3"/><rect x="542" y="348" width="36" height="22" rx="3"/>
+        <rect x="584" y="348" width="36" height="22" rx="3"/><rect x="626" y="348" width="30" height="22" rx="3"/>
+      </g>
+      <rect x="505" y="356" width="8" height="8" rx="1" fill="#b42318"/>
+      <rect x="547" y="356" width="8" height="8" rx="1" fill="#9a5b00"/>
+      <rect x="589" y="356" width="8" height="8" rx="1" fill="#3c4a5e"/>
+      <rect x="631" y="356" width="8" height="8" rx="1" fill="#3c4a5e"/>
+      <g fill="#d3dae2"><rect x="518" y="380" width="138" height="6" rx="3"/><rect x="518" y="393" width="120" height="6" rx="3"/><rect x="518" y="406" width="132" height="6" rx="3"/><rect x="518" y="419" width="104" height="6" rx="3"/></g>
+      <rect x="500" y="380" width="12" height="6" rx="3" fill="#f4b8b1"/>
+      <rect x="500" y="393" width="12" height="6" rx="3" fill="#ffd99a"/>
+      <rect x="500" y="406" width="12" height="6" rx="3" fill="#c9e9d6"/>
+      <rect x="500" y="419" width="12" height="6" rx="3" fill="#c9e9d6"/>
+      <polygon points="562,442 594,442 602,462 554,462" fill="#141c26"/>
+      <rect x="538" y="461" width="80" height="7" rx="3.5" fill="#1f2a37"/>
+      <text x="578" y="496" font-size="15" font-weight="600" text-anchor="middle" fill="#e8eef4">GUARDIAN</text>
+      <text x="578" y="516" font-size="13" text-anchor="middle" fill="#97a4b1">Windows · Linux PC</text>
+    </svg>
+  </div>
+</section>
+
+<section id="actinova" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag"><b>ActiNova</b> Linux 서버 · BPFdoor 계열 백도어 탐지</p>
+      <h2>포트 점검으로는 보이지 않는 백도어를 커널에서 행위로 찾습니다</h2>
+    </div>
+
+    <div class="why">
+      <p><strong>BPFdoor 계열 백도어는 리슨 포트가 없습니다.</strong> raw 소켓에 BPF 필터를 붙여 두고 공격자의 "매직 패킷"만 기다리기 때문에, 열린 포트를 찾는 점검으로는 드러나지 않습니다. 2025년 국내 통신사 침해 사고(공개 보도) 이후 Linux 서버를 운영하는 통신·공공·금융·클라우드 분야에서 이 위협을 점검할 수단이 필요해졌습니다.</p>
+      <p><strong>ActiNova는 흔적 대신 행동을 봅니다.</strong> raw 소켓 생성, 소켓 필터 부착, 리슨 포트 부재, 프로세스명 위장이 함께 나타나는 지문을 판정 로직으로 기본 탑재했습니다. 허용 목록은 프로세스 이름이 아니라 실행 파일 경로로 판단하므로, 정상 도구 이름(예: <code>tcpdump</code>)으로 위장해도 걸러지지 않습니다.</p>
+    </div>
+
+    <h3 class="sub">탐지에서 대응까지</h3>
+    <ol class="flow">
+      <li><h3>커널 센서</h3><p>eBPF CO-RE 센서 6종이 raw 소켓, 소켓 필터 부착, bpf() 로드, 프로세스명 위장, 의심 경로 실행, 권한 상승을 관측합니다.</p></li>
+      <li><h3>Go 에이전트</h3><p>판정하고 순번을 붙여 디스크에 쌓은 뒤 서명해서 전송합니다. 오케스트레이터가 멈춰 있어도 잃지 않고 다시 보냅니다.</p></li>
+      <li><h3>오케스트레이터와 콘솔</h3><p>인증과 권한, 저장, 검색, 상관 분석을 한곳에서 처리합니다.</p></li>
+      <li><h3>승인형 대응</h3><p>대응은 제안과 관리자 승인으로만 실행되고 감사 기록이 남습니다. 기본 비활성이며 dry-run이 기본값입니다.</p></li>
+    </ol>
+    <div class="vmi">
+      <h3>에이전트 바깥의 눈 · VMI 교차 검증 (랩 수준)</h3>
+      <p class="mut">하이퍼바이저 쪽에서 게스트의 프로세스 목록을 관측해, 게스트 안의 에이전트가 보지 못한 숨긴 프로세스와 에이전트 침묵을 찾아냅니다.</p>
+    </div>
+
+    <h3 class="sub">무엇이 다른가</h3>
+    <ul class="cards">
+      <li><h3>BPFdoor 특화</h3><p>범용 플랫폼에서는 직접 만들어야 하는 판정 로직(raw 소켓 + 필터 + 리슨 포트 부재 + 위장)이 처음부터 들어 있습니다.</p></li>
+      <li><h3>에이전트 바깥의 관측</h3><p>에이전트가 속거나 멈춰도 하이퍼바이저 쪽에서 교차로 확인합니다.</p></li>
+      <li><h3>안전한 대응 설계</h3><p>무인 자동 차단은 의도적으로 제공하지 않습니다. 프로세스 종료는 탐지부터 승인·실행·감사까지 시험을 통과했습니다.</p></li>
+      <li><h3>무해 재현 도구</h3><p>실제 악성코드 없이 시뮬레이터로 고객 PoC와 교육을 진행할 수 있습니다.</p></li>
+    </ul>
+
+    <h3 class="sub">측정값</h3>
+    <ul class="figs">
+      <li><b>500 / 500</b><span>이벤트 전달, 커널 드롭 0</span><small>단일 호스트</small></li>
+      <li><b><i>약</i>2,876<i>건/초</i></b><span>수집 처리량, 오류·유실 0</span><small>4만 건, 같은 호스트의 클라이언트</small></li>
+      <li><b><i>CPU</i>0.4%</b><span>폭주 중 에이전트, 메모리 약 31 MB</span><small>raw 소켓 호출 약 30만 회/초, 1코어 기준</small></li>
+      <li><b>10.0<i>초</i></b><span>VMI 숨김 프로세스 탐지</span><small>KVM 게스트 1대, 테스트용 결함 주입으로 숨김 재현</small></li>
+      <li><b>0.3–6.2%</b><span>시스템 콜 처리량 저하</span><small>시스템 콜만 반복하는 최악 조건 마이크로벤치. 애플리케이션 수준 오버헤드가 아님</small></li>
+    </ul>
+    <div class="caveat">
+      <p><strong>탐지율과 오탐률은 통계적 규모로 측정하지 않았습니다.</strong> 소규모 시나리오(양성 9종, 음성 대조군과 정상 명령 30건)의 시험을 통과했다는 결과만 있으며, 정상 명령 30건에서 medium 이상 경보는 없었습니다.</p>
+      <p>시험 환경: WSL2 Ubuntu 24.04(커널 6.6) 호스트 1대와 그 위 KVM 게스트 1대(Ubuntu, 커널 6.8). 공격 재현은 무해 시뮬레이터만 사용했습니다. 자동 시험 15종과 배포 시험 15항목을 모두 통과했습니다.</p>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3 class="sub">알려진 한계</h3>
+        <ul class="bul">
+          <li>물리 서버, RHEL 계열, ARM64는 아직 검증하지 않았습니다.</li>
+          <li>실제 BPFdoor 샘플로는 시험하지 않았습니다.</li>
+          <li>숨김 소켓 탐지와 IP 차단·호스트 격리는 구현됐지만 시험하지 않았습니다.</li>
+          <li>VMI는 QEMU 공유 메모리와 QMP 방식의 랩 구현이며, 게스트 KASLR을 꺼야 합니다.</li>
+          <li>오케스트레이터는 단일 노드(SQLite)입니다. SSO, 이중화, SIEM 실시간 연동, Windows·macOS 에이전트는 없습니다.</li>
+        </ul>
+      </div>
+      <div class="offer">
+        <h3 class="sub">도입 방식</h3>
+        <p>기술과 IP의 <strong style="color:var(--ink)">전체 양도</strong>를 우선으로 하며, 독점 라이선스로도 제공합니다. 인도 후 한정된 인수인계를 포함합니다.</p>
+        <p>NDA를 체결하면 상세 아키텍처, 기술실사 보고서, 재현 가능한 시험 스크립트와 원본 결과, 소스 해시 매니페스트를 제공합니다.</p>
+        <div class="btns"><a class="btn main" href="#contact">도입 문의</a><a class="btn" href="https://github.com/onlyoneprogramer/Actinova">ActiNova 문서 보기</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guardian" class="band alt">
+  <div class="wrap">
+    <div class="g-top">
+      <div class="head" style="margin:0">
+        <p class="tag"><b>GUARDIAN</b> Windows · Linux PC 보안 이벤트 모니터링</p>
+        <h2>PC의 보안 이벤트를 모아 규칙으로 탐지하고, 그 PC에만 기록합니다</h2>
+        <p class="lead">로그인 실패와 시스템 이벤트를 5분마다 수집해 로컬 MySQL에 저장하고, 탐지 결과를 웹 대시보드로 보여 줍니다. 탐지와 기록만 하며 시스템을 바꾸지 않습니다.</p>
+      </div>
+      <figure>
+        <div class="shot">
+          <div class="bar"><i></i><i></i><i></i><code>127.0.0.1:8080</code></div>
+          <img src="assets/guardian-overview.png" width="1280" height="760" alt="GUARDIAN 대시보드 개요 화면: 심각도별 탐지 수, 수집 상태, 시스템 정보, 최근 탐지 목록">
+        </div>
+        <figcaption>실제 대시보드 화면 · 표시된 데이터는 예시입니다</figcaption>
+      </figure>
+    </div>
+
+    <ul class="trio">
+      <li>
+        <h3>수집</h3>
+        <p><strong style="color:var(--ink)">로그인 실패</strong> · Windows Security 로그 4625, Linux sshd·PAM 인증 실패</p>
+        <p><strong style="color:var(--ink)">시스템 이벤트</strong> · 비정상 재부팅, 이벤트 로그 삭제, 서비스 설치, OOM, segfault 등</p>
+        <p><strong style="color:var(--ink)">시스템 정보</strong> · 호스트명, OS, 커널, CPU·메모리, 부팅 시각</p>
+      </li>
+      <li>
+        <h3>탐지 규칙</h3>
+        <ul class="rules">
+          <li><span class="sev hi">높음</span><span>로그인 무차별 대입</span><span>같은 출발지에서 10분 안에 5회 이상 실패</span></li>
+          <li><span class="sev hi">높음</span><span>이벤트 로그 삭제</span><span>Windows System 104</span></li>
+          <li><span class="sev md">중간</span><span>새 서비스 설치</span><span>Windows System 7045</span></li>
+          <li><span class="sev lo">낮음</span><span>비정상 재부팅</span><span>Windows System 41</span></li>
+          <li><span class="sev lo">낮음</span><span>프로세스 비정상 종료</span><span>Linux segfault</span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>대시보드</h3>
+        <p>개요, 탐지, 이벤트 화면에서 근거 이벤트와 원본까지 확인합니다.</p>
+        <p>로그인 기능이 없는 대신 그 PC에서만 열리며, 외부 Host 요청을 거부해 DNS 리바인딩을 막습니다. 수집된 문자열은 모두 이스케이프해서 표시합니다.</p>
+        <p>권한이 없어 읽지 못한 로그는 <strong style="color:var(--ink)">"권한 없음"</strong>으로 정직하게 표시합니다.</p>
+      </li>
+    </ul>
+
+    <div class="split" style="margin-top:0">
+      <div>
+        <h3 class="sub">개발 현황 · v0.0.1 프로토타입</h3>
+        <ol class="stages">
+          <li>구조·DB 연결</li><li>시스템 정보</li><li>이벤트 수집</li><li>저장</li><li>탐지</li><li>대시보드</li><li class="todo">실환경 테스트</li>
+        </ol>
+        <p class="note">7단계 중 6단계 완료. Windows 11에서 실제 실행을 검증했고, Linux는 단위 테스트까지 마쳤으며 실제 장비 검증은 다음 단계입니다. 테스트 63개 중 61개 통과, Linux 전용 2개는 건너뜀.</p>
+      </div>
+      <div class="offer">
+        <h3 class="sub">하지 않는 것</h3>
+        <ul class="bul">
+          <li>외부 서버로 데이터를 보내지 않습니다.</li>
+          <li>차단·종료 같은 자동 대응을 하지 않습니다.</li>
+          <li>관리자 권한을 요구하지 않습니다.</li>
+        </ul>
+        <div class="btns"><a class="btn main" href="https://github.com/onlyoneprogramer/guardian">GUARDIAN 문서 보기</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>어떤 제품이 맞을까요</h2>
+      <p class="lead">ActiNova는 서버 군을 중앙에서 지키고, GUARDIAN은 한 대의 PC를 혼자서 지킵니다.</p>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>항목</th><th>ActiNova</th><th>GUARDIAN</th></tr></thead>
+        <tbody>
+          <tr><td>보호 대상</td><td>Linux 서버 (통신·공공·금융·클라우드)</td><td>개별 PC (Windows · Linux)</td></tr>
+          <tr><td>관측 위치</td><td>커널(eBPF), 하이퍼바이저(VMI, 랩 수준)</td><td>OS 이벤트 로그와 로그 파일</td></tr>
+          <tr><td>찾는 것</td><td>BPFdoor 계열 스텔스 백도어</td><td>로그인 무차별 대입, 로그 삭제, 서비스 설치 등</td></tr>
+          <tr><td>구성</td><td>에이전트 + 중앙 오케스트레이터·콘솔</td><td>단일 프로그램 + 로컬 MySQL</td></tr>
+          <tr><td>대응</td><td>승인형 (기본 비활성, 관리자 승인 필수)</td><td>없음 (탐지와 기록만)</td></tr>
+          <tr><td>현재 상태</td><td>호스트 1대·게스트 1대에서 실측</td><td>v0.0.1 프로토타입, 6/7단계</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="indep">두 제품은 서로 독립된 별개의 제품이며, 함께 쓰지 않아도 각각 동작합니다.</p>
+  </div>
+</section>
+
+<section id="principles" class="band alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>두 제품이 함께 지키는 원칙</h2>
+    </div>
+    <ul class="trio pr">
+      <li><h3>측정한 것만 말합니다</h3><p>모든 수치에 측정 조건을 붙이고, 측정하지 않은 탐지율은 주장하지 않습니다. 검증하지 않은 환경과 기능은 한계로 먼저 밝힙니다.</p></li>
+      <li><h3>대응은 사람이 결정합니다</h3><p>ActiNova의 대응은 관리자 승인을 거쳐야 실행되고, GUARDIAN은 탐지와 기록만 합니다. 무인 자동 차단은 어느 쪽에도 없습니다.</p></li>
+      <li><h3>못 보는 것은 못 본다고 표시합니다</h3><p>권한이 없거나 지원하지 않는 수집은 정상처럼 꾸미지 않고 "권한 없음", "미지원"으로 드러냅니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="docs" class="band cta">
+  <div class="wrap">
+    <h2>측정 조건과 한계까지, 문서에서 확인하세요</h2>
+    <p>두 제품의 문서는 GitHub에 공개되어 있습니다.</p>
+    <div class="docs">
+      <a href="https://github.com/onlyoneprogramer/Actinova"><b>ActiNova 문서</b><span>요약 · 기술 백서 · 경쟁 기술 비교 · 발표 원고 (국문 / English)</span></a>
+      <a href="https://github.com/onlyoneprogramer/guardian"><b>GUARDIAN 문서</b><span>시작하기 · 아키텍처 · 이벤트 수집 · 탐지 규칙 · 보안 설계</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <div class="head">
+      <h2>도입과 기술 문의</h2>
+      <p class="lead">ActiNova의 기술·IP 양도와 독점 라이선스, 시연(PoC), GUARDIAN에 관한 문의를 메일로 받습니다. ActiNova의 상세 아키텍처와 기술실사 자료는 NDA 체결 후 제공합니다.</p>
+    </div>
+    <div class="mail">
+      <span class="lbl">메일</span>
+      <span class="addr">sldoal3687@gmail.com</span>
+      <div class="btns" style="margin:0">
+        <a class="btn main" href="mailto:sldoal3687@gmail.com?subject=%5BActiNova%20%C2%B7%20GUARDIAN%5D%20%EB%AC%B8%EC%9D%98">메일 보내기</a>
+        <button class="btn" type="button" id="copy">주소 복사</button>
+      </div>
+      <span id="copy-s" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ActiNova · GUARDIAN — 수치는 각 제품 문서의 기준일(2026-12-21) 실측값입니다.</span>
+    <span><a href="mailto:sldoal3687@gmail.com">sldoal3687@gmail.com</a> · <a href="https://github.com/onlyoneprogramer">github.com/onlyoneprogramer</a></span>
+  </div>
+</footer>
+<script>
+{
+  const btn = document.getElementById('copy'), msg = document.getElementById('copy-s');
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('sldoal3687@gmail.com');
+      msg.textContent = '주소를 복사했습니다.';
+    } catch (e) {
+      msg.textContent = '복사하지 못했습니다. 주소를 직접 선택해 복사해 주세요.';
+    }
+  });
+}
+</script>
+</body>
+</html>
